@@ -1,0 +1,1420 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portofolio pribadi Dedi Suranto, pendidik, pengembang teknologi, dan inovator digital."
+    />
+    <title>Dedi Suranto | Educator & Tech Innovator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0b1720;
+        --surface: #11232d;
+        --surface-light: #172e38;
+        --mint: #79d9c4;
+        --turquoise: #72cbd2;
+        --text: #effaf7;
+        --muted: #a2b8bf;
+        --border: rgba(153, 219, 210, 0.15);
+      }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+      a { color: inherit; text-decoration: none; }
+      button, a { -webkit-tap-highlight-color: transparent; }
+      button { font: inherit; }
+
+      .background-glow {
+        position: absolute;
+        width: 380px;
+        height: 380px;
+        border-radius: 50%;
+        filter: blur(110px);
+        opacity: 0.12;
+        pointer-events: none;
+        z-index: -1;
+      }
+      .glow-one { background: var(--turquoise); top: 100px; right: -150px; }
+      .glow-two { background: var(--mint); top: 850px; left: -220px; }
+
+      .navbar {
+        position: sticky; top: 0; z-index: 100; min-height: 76px; padding: 0 8%;
+        display: flex; align-items: center; justify-content: space-between;
+        background: rgba(11, 23, 32, 0.88); backdrop-filter: blur(18px);
+        border-bottom: 1px solid var(--border);
+      }
+      .logo { font-size: 1.8rem; font-weight: 800; letter-spacing: -2px; }
+      .logo span, .accent { color: var(--mint); }
+      .nav-links { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
+      .nav-links a { color: var(--muted); font-size: 0.87rem; transition: color 0.25s; }
+      .nav-links a:hover { color: var(--mint); }
+      .nav-links .nav-contact {
+        color: var(--mint); border: 1px solid rgba(121, 217, 196, 0.4);
+        border-radius: 8px; padding: 9px 15px;
+      }
+      .menu-toggle {
+        display: none; color: var(--text); background: transparent;
+        border: 0; cursor: pointer; font-size: 1.7rem;
+      }
+
+      .section { padding: 95px 8%; }
+      .hero {
+        min-height: 620px; display: grid; grid-template-columns: 1.1fr 0.9fr;
+        align-items: center; gap: 55px; padding-top: 80px; padding-bottom: 85px;
+      }
+      .status {
+        display: inline-flex; align-items: center; gap: 9px; padding: 7px 13px;
+        border: 1px solid var(--border); background: rgba(121, 217, 196, 0.05);
+        border-radius: 100px; color: var(--mint); font-size: 0.76rem; margin-bottom: 24px;
+      }
+      .status-dot {
+        display: inline-block; width: 8px; height: 8px; flex-shrink: 0;
+        border-radius: 50%; background: var(--mint);
+        box-shadow: 0 0 12px rgba(121, 217, 196, 0.65);
+      }
+      .eyebrow {
+        color: var(--mint); letter-spacing: 3px; font-size: 0.75rem;
+        font-weight: 700; margin-bottom: 14px; text-transform: uppercase;
+      }
+      .hero h1 {
+        font-size: clamp(2.6rem, 6vw, 4.9rem); line-height: 1.12;
+        letter-spacing: -3px; margin-bottom: 16px;
+      }
+      .hero h2 {
+        max-width: 570px; font-size: clamp(1.25rem, 2.7vw, 1.9rem);
+        line-height: 1.45; font-weight: 600; margin-bottom: 18px;
+      }
+      .gradient-text {
+        background: linear-gradient(110deg, var(--mint), var(--turquoise));
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      .hero-description { max-width: 550px; color: var(--muted); font-size: 0.96rem; }
+      .hero-buttons { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+
+      .button {
+        display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+        border-radius: 9px; padding: 12px 20px; font-size: 0.88rem; font-weight: 700;
+        cursor: pointer; border: 0; transition: transform 0.25s, box-shadow 0.25s;
+      }
+      .button:hover { transform: translateY(-2px); }
+      .button-primary {
+        color: #09201e;
+        background: linear-gradient(110deg, var(--mint), var(--turquoise));
+        box-shadow: 0 8px 30px rgba(114, 203, 210, 0.12);
+      }
+      .button-outline {
+        color: var(--text); border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.02);
+      }
+      .button-outline:hover { border-color: var(--mint); }
+
+      .social-proof { display: flex; align-items: center; gap: 13px; margin-top: 32px; }
+      .mini-avatars { display: flex; }
+      .mini-avatars span {
+        display: grid; place-items: center; width: 35px; height: 35px;
+        margin-right: -7px; border: 2px solid var(--bg); border-radius: 50%;
+        background: var(--surface-light); font-size: 0.85rem;
+      }
+      .social-proof p { margin-left: 5px; color: var(--muted); font-size: 0.76rem; }
+
+      .hero-visual { position: relative; min-height: 390px; display: grid; place-items: center; }
+      .orbit {
+        position: absolute; border: 1px solid rgba(121, 217, 196, 0.14);
+        border-radius: 50%; pointer-events: none;
+      }
+      .orbit-one { width: 390px; height: 390px; animation: rotate 30s linear infinite; }
+      .orbit-two { width: 320px; height: 320px; border-style: dashed; animation: rotate 40s linear infinite reverse; }
+
+      .hero-photo-wrap {
+        position: relative; z-index: 2; width: min(100%, 350px);
+        aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden;
+        border: 2px solid rgba(121, 217, 196, 0.35);
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.35); background: var(--surface);
+      }
+      .hero-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+      .profile-card {
+        width: min(100%, 390px); position: relative; z-index: 2;
+        background: rgba(17, 35, 45, 0.95); border: 1px solid rgba(121, 217, 196, 0.25);
+        border-radius: 16px; overflow: hidden; box-shadow: 0 30px 90px rgba(0, 0, 0, 0.3);
+        transform: rotate(-2deg); transition: transform 0.4s;
+      }
+      .profile-card:hover { transform: rotate(0) translateY(-5px); }
+      .card-top {
+        display: flex; align-items: center; gap: 7px; padding: 15px;
+        background: rgba(255, 255, 255, 0.025); border-bottom: 1px solid var(--border);
+      }
+      .window-dot { width: 9px; height: 9px; border-radius: 50%; }
+      .red { background: #f17b7b; } .yellow { background: #e7c76c; } .green { background: var(--mint); }
+      .card-label { margin-left: auto; color: var(--muted); font-size: 0.72rem; }
+      .code-content {
+        padding: 25px 22px; font-family: Consolas, "Courier New", monospace;
+        font-size: clamp(0.69rem, 1.2vw, 0.84rem); line-height: 2.1; white-space: nowrap;
+      }
+      .indent { padding-left: 20px; } .indent2 { padding-left: 40px; }
+      .code-purple { color: #c6a5f7; } .code-green { color: var(--mint); }
+      .code-blue { color: var(--turquoise); } .code-orange { color: #e9c48d; }
+      .code-footer {
+        padding: 12px 20px; border-top: 1px solid var(--border); color: var(--muted);
+        font-size: 0.7rem; display: flex; align-items: center; gap: 9px;
+      }
+      .code-footer .status-dot { width: 6px; height: 6px; }
+
+      .floating-card {
+        position: absolute; z-index: 3; display: flex; align-items: center; gap: 11px;
+        padding: 12px 15px; border: 1px solid var(--border);
+        background: rgba(17, 35, 45, 0.95); border-radius: 12px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2); animation: float 4s ease-in-out infinite;
+      }
+      .floating-top { top: 20px; right: -10px; }
+      .floating-bottom { bottom: 20px; left: -16px; animation-delay: -2s; }
+      .float-icon { font-size: 1.5rem; }
+      .floating-card strong, .floating-card small { display: block; }
+      .floating-card strong { font-size: 0.76rem; }
+      .floating-card small { color: var(--muted); font-size: 0.65rem; }
+
+      .stats {
+        padding-top: 28px; padding-bottom: 28px; display: grid;
+        grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border); background: rgba(255, 255, 255, 0.015);
+      }
+      .stat-item {
+        display: flex; align-items: center; justify-content: center; gap: 15px;
+        padding: 12px; border-right: 1px solid var(--border);
+      }
+      .stat-item:last-child { border-right: 0; }
+      .stat-item strong { color: var(--mint); font-size: 1.8rem; }
+      .stat-item span { color: var(--muted); font-size: 0.85rem; }
+
+      .section-heading { margin-bottom: 42px; }
+      .section-heading h2, .contact-box h2 {
+        font-size: clamp(1.8rem, 4vw, 2.9rem); line-height: 1.3; letter-spacing: -1px;
+      }
+      .section-description { margin-top: 12px; color: var(--muted); max-width: 600px; font-size: 0.92rem; }
+
+      .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 32px; }
+      .about-main {
+        padding: 32px; background: linear-gradient(145deg, var(--surface), rgba(17, 35, 45, 0.45));
+        border: 1px solid var(--border); border-radius: 16px;
+      }
+      .about-media {
+        margin-bottom: 20px; border-radius: 12px; overflow: hidden;
+        border: 1px solid var(--border); max-height: 280px;
+      }
+      .about-media img { width: 100%; max-height: 280px; object-fit: cover; display: block; }
+      .about-icon {
+        display: grid; place-items: center; width: 48px; height: 48px;
+        color: var(--mint); background: rgba(121, 217, 196, 0.1);
+        border-radius: 12px; font-size: 1.5rem; margin-bottom: 20px;
+      }
+      .about-main h3 { font-size: 1.4rem; margin-bottom: 14px; }
+      .about-main p { color: var(--muted); font-size: 0.91rem; margin-top: 12px; }
+      .about-details { display: flex; flex-direction: column; gap: 15px; }
+      .detail-card {
+        display: flex; align-items: center; gap: 17px; padding: 20px; flex: 1;
+        border: 1px solid var(--border); border-radius: 13px;
+        background: rgba(255, 255, 255, 0.02); transition: transform 0.25s, border-color 0.25s;
+      }
+      .detail-card:hover, .skill-card:hover, .project-card:hover {
+        transform: translateY(-5px); border-color: rgba(121, 217, 196, 0.4);
+      }
+      .detail-icon {
+        display: grid; place-items: center; width: 45px; height: 45px; flex-shrink: 0;
+        border-radius: 12px; background: rgba(114, 203, 210, 0.1); font-size: 1.25rem;
+      }
+      .detail-card h3 { font-size: 0.95rem; margin-bottom: 3px; }
+      .detail-card p { color: var(--muted); font-size: 0.81rem; }
+
+      .skills-section { background: rgba(255, 255, 255, 0.015); }
+      .skills-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+      .skill-card {
+        padding: 24px; border: 1px solid var(--border); border-radius: 14px;
+        background: var(--surface); transition: transform 0.3s, border-color 0.3s;
+      }
+      .skill-img {
+        width: 100%; height: 130px; object-fit: cover; border-radius: 10px;
+        margin-bottom: 16px; border: 1px solid var(--border); display: block;
+      }
+      .skill-icon {
+        display: grid; place-items: center; width: 50px; height: 50px;
+        border-radius: 13px; background: rgba(121, 217, 196, 0.09);
+        font-size: 1.45rem; margin-bottom: 18px;
+      }
+      .skill-card h3 { font-size: 1rem; margin-bottom: 10px; }
+      .skill-card p, .project-info p { color: var(--muted); font-size: 0.82rem; }
+      .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+      .tags span {
+        padding: 4px 9px; border: 1px solid var(--border); border-radius: 6px;
+        color: var(--mint); background: rgba(121, 217, 196, 0.04); font-size: 0.67rem;
+      }
+
+      .projects-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+      .project-card {
+        overflow: hidden; background: var(--surface); border: 1px solid var(--border);
+        border-radius: 15px; transition: transform 0.3s, border-color 0.3s;
+      }
+      .project-preview {
+        height: 210px; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 12px;
+        position: relative; overflow: hidden;
+      }
+      .project-preview::before, .project-preview::after {
+        content: ""; position: absolute; width: 170px; height: 170px;
+        border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 50%;
+      }
+      .project-preview::before { transform: translate(-25px, -10px); }
+      .project-preview::after { transform: translate(25px, 15px); }
+      .project-preview.has-image::before, .project-preview.has-image::after { display: none; }
+      .project-img {
+        width: 100%; height: 100%; object-fit: cover; display: block;
+        transition: transform 0.4s ease;
+      }
+      .project-card:hover .project-img { transform: scale(1.05); }
+      .image-caption-badge {
+        position: absolute !important; bottom: 12px; left: 12px;
+        background: rgba(11, 23, 32, 0.82); backdrop-filter: blur(6px);
+        padding: 4px 10px; border-radius: 6px;
+        border: 1px solid rgba(121, 217, 196, 0.3); color: var(--mint);
+      }
+      .preview-blue { background: linear-gradient(135deg, #173c55, #205b71); }
+      .preview-green { background: linear-gradient(135deg, #174a43, #287b6d); }
+      .preview-purple { background: linear-gradient(135deg, #343358, #4c6480); }
+      .preview-symbol { position: relative; z-index: 1; font-size: 3.4rem; font-weight: 800; }
+      .preview-caption { position: relative; z-index: 1; letter-spacing: 3px; font-size: 0.67rem; font-weight: 700; }
+      .project-info { padding: 22px; }
+      .project-type { color: var(--mint); font-size: 0.72rem; margin-bottom: 7px; }
+      .project-info h3 { font-size: 1.12rem; margin-bottom: 10px; }
+      .project-link { display: inline-block; margin-top: 14px; font-size: 0.8rem; color: var(--mint); font-weight: 600; }
+      .project-link:hover { text-decoration: underline; }
+
+      .custom-section-card {
+        display: grid; grid-template-columns: 1fr; gap: 24px; padding: 32px;
+        background: linear-gradient(145deg, var(--surface), rgba(17, 35, 45, 0.45));
+        border: 1px solid var(--border); border-radius: 16px;
+      }
+      .custom-section-card.has-media { grid-template-columns: 0.9fr 1.1fr; align-items: center; }
+      .custom-section-media { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+      .custom-section-media img { width: 100%; max-height: 320px; object-fit: cover; display: block; }
+      .custom-section-content p { color: var(--muted); font-size: 0.95rem; white-space: pre-line; }
+
+      .contact-section { padding-top: 80px; padding-bottom: 100px; }
+      .contact-box {
+        text-align: center; padding: 60px 25px; border: 1px solid var(--border);
+        border-radius: 20px;
+        background: radial-gradient(ellipse at 50% 0%, rgba(114, 203, 210, 0.12), transparent 65%), var(--surface);
+      }
+      .contact-box h2 { margin-bottom: 18px; }
+      .contact-box > p:not(.eyebrow):not(.contact-note) {
+        max-width: 600px; margin: 0 auto 24px; color: var(--muted); font-size: 0.92rem;
+      }
+      .contact-note { margin-top: 15px; color: var(--muted); font-size: 0.72rem; }
+
+      .footer {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 20px; padding: 25px 8%; border-top: 1px solid var(--border);
+      }
+      .footer p, .back-top { color: var(--muted); font-size: 0.75rem; }
+      .footer-actions { display: flex; align-items: center; gap: 18px; }
+      .admin-trigger {
+        background: rgba(121, 217, 196, 0.1); border: 1px solid rgba(121, 217, 196, 0.35);
+        color: var(--mint); padding: 7px 14px; border-radius: 8px;
+        font-size: 0.78rem; font-weight: 600; cursor: pointer;
+      }
+      .admin-trigger:hover { background: rgba(121, 217, 196, 0.22); }
+
+      /* ADMIN CMS MODAL */
+      .admin-overlay {
+        position: fixed; inset: 0; background: rgba(5, 11, 16, 0.82);
+        backdrop-filter: blur(8px); z-index: 999; display: grid;
+        place-items: center; padding: 18px;
+      }
+      .admin-modal {
+        width: min(100%, 820px); max-height: 90vh; display: flex; flex-direction: column;
+        background: var(--surface); border: 1px solid rgba(121, 217, 196, 0.35);
+        border-radius: 16px; overflow: hidden; box-shadow: 0 30px 90px rgba(0, 0, 0, 0.45);
+      }
+      .admin-login-modal { width: min(100%, 420px); padding: 24px; }
+      .admin-modal-header {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        padding: 18px 22px; border-bottom: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.02);
+      }
+      .admin-login-modal .admin-modal-header { padding: 0 0 14px 0; margin-bottom: 14px; }
+      .admin-modal-header small { color: var(--muted); font-size: 0.74rem; }
+      .admin-header-actions { display: flex; align-items: center; gap: 10px; }
+      .admin-close {
+        background: transparent; border: 1px solid var(--border); color: var(--text);
+        width: 32px; height: 32px; border-radius: 8px; cursor: pointer;
+      }
+      .admin-tabs {
+        display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 22px;
+        border-bottom: 1px solid var(--border); background: rgba(0, 0, 0, 0.14);
+      }
+      .admin-tab {
+        background: transparent; border: 1px solid transparent; color: var(--muted);
+        padding: 7px 12px; border-radius: 8px; font-size: 0.79rem; cursor: pointer;
+      }
+      .admin-tab.active {
+        background: rgba(121, 217, 196, 0.14); border-color: rgba(121, 217, 196, 0.4);
+        color: var(--mint); font-weight: 600;
+      }
+      .admin-body { padding: 22px; overflow-y: auto; }
+      .admin-form, .admin-card-form { display: flex; flex-direction: column; gap: 12px; }
+      .admin-card-form {
+        padding: 16px; border: 1px solid var(--border); border-radius: 12px;
+        background: rgba(0, 0, 0, 0.16); margin-bottom: 20px;
+      }
+      .admin-form label, .admin-card-form label {
+        display: flex; flex-direction: column; gap: 5px; font-size: 0.78rem; color: var(--muted);
+      }
+      .admin-form input, .admin-form textarea, .admin-form select,
+      .admin-card-form input, .admin-card-form textarea, .admin-card-form select {
+        background: var(--bg); border: 1px solid var(--border); color: var(--text);
+        padding: 9px 12px; border-radius: 8px; font-family: inherit; font-size: 0.86rem;
+      }
+      .admin-image-preview {
+        display: flex; align-items: center; gap: 14px; padding: 10px;
+        border: 1px dashed var(--border); border-radius: 10px; background: rgba(0, 0, 0, 0.2);
+      }
+      .admin-image-preview img {
+        width: 110px; height: 70px; object-fit: cover; border-radius: 6px;
+        border: 1px solid var(--border);
+      }
+      .admin-item-with-thumb { display: flex; align-items: center; gap: 12px; min-width: 0; }
+      .admin-thumb {
+        width: 64px; height: 48px; object-fit: cover; border-radius: 7px;
+        border: 1px solid var(--border); flex-shrink: 0;
+      }
+      .admin-thumb-placeholder {
+        width: 64px; height: 48px; border-radius: 7px; display: grid;
+        place-items: center; font-size: 1.3rem; flex-shrink: 0;
+      }
+      .admin-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .admin-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .admin-divider { border: 0; border-top: 1px solid var(--border); margin: 12px 0; }
+      .admin-hint { font-size: 0.78rem; color: var(--muted); margin-bottom: 12px; }
+      .admin-error { color: #ff8a8a; font-size: 0.78rem; }
+      .admin-full-btn { width: 100%; }
+      .admin-list { display: flex; flex-direction: column; gap: 10px; }
+      .admin-list-item {
+        display: flex; align-items: center; justify-content: space-between; gap: 14px;
+        padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px;
+        background: rgba(255, 255, 255, 0.02);
+      }
+      .admin-list-item strong { font-size: 0.9rem; display: block; }
+      .admin-list-item small { color: var(--muted); font-size: 0.76rem; display: block; }
+      .admin-mini-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+      .admin-mini-tags span {
+        font-size: 0.64rem; padding: 2px 7px; border-radius: 5px;
+        border: 1px solid var(--border); color: var(--mint);
+      }
+      .admin-btn-secondary {
+        background: transparent; border: 1px solid var(--border); color: var(--text);
+        padding: 6px 12px; border-radius: 7px; font-size: 0.76rem; cursor: pointer;
+      }
+      .admin-btn-danger {
+        background: rgba(241, 123, 123, 0.14); border: 1px solid rgba(241, 123, 123, 0.4);
+        color: #ff9c9c; padding: 6px 12px; border-radius: 7px; font-size: 0.76rem;
+        cursor: pointer; flex-shrink: 0;
+      }
+      .admin-export-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+      .admin-toast {
+        position: fixed; bottom: 24px; right: 24px; background: var(--mint); color: #09201e;
+        font-weight: 700; font-size: 0.82rem; padding: 11px 18px; border-radius: 10px;
+        z-index: 1000; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+      @keyframes rotate { to { transform: rotate(360deg); } }
+      .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
+      .reveal.visible { opacity: 1; transform: translateY(0); }
+
+      @media (max-width: 1000px) {
+        .navbar { padding: 0 5%; } .section { padding-left: 5%; padding-right: 5%; }
+        .skills-grid, .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 700px) {
+        .menu-toggle { display: block; }
+        .nav-links {
+          display: none; position: absolute; top: 68px; left: 0; right: 0;
+          flex-direction: column; padding: 12px 5% 20px; background: #0e1d26;
+          border-bottom: 1px solid var(--border);
+        }
+        .nav-links.open { display: flex; }
+        .hero, .about-grid, .skills-grid, .projects-grid, .stats,
+        .admin-grid-2, .admin-grid-3, .custom-section-card.has-media {
+          grid-template-columns: 1fr;
+        }
+        .footer { flex-direction: column; text-align: center; }
+        .footer-actions { flex-direction: column; gap: 10px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="admin-root"></div>
+
+    <script>
+      // Helper untuk mencegah error HTML injection
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+      function escapeAttr(str) {
+        return escapeHtml(str).replace(/"/g, "&quot;");
+      }
+
+      // 1. MODEL
+      const STORAGE_KEY = "dedi_portfolio_data_v3";
+      const defaultPortfolioData = {
+        admin: { pin: "1234" },
+        profile: {
+          logo: "DS",
+          name: "Dedi Suranto",
+          badge: "Pendidik & Pengembang Teknologi",
+          eyebrow: "HALO, SAYA",
+          taglinePrefix: "Membangun masa depan melalui",
+          taglineGradient: "teknologi dan pendidikan.",
+          description:
+            "Saya seorang pendidik yang tertarik pada pemrograman, kecerdasan buatan (AI), dan pengembangan solusi digital yang bermanfaat bagi masyarakat.",
+          proofIcons: ["💻", "🎓", "🤖"],
+          proofText: "Belajar, berkarya, dan berbagi teknologi.",
+          image: "",
+          codeCard: {
+            filename: "dedi_profile.py",
+            className: "DediSuranto",
+            role: "Educator",
+            interests: ["Python", "Artificial Intelligence", "Digital Innovation"],
+            method: "create_impact",
+            returnText: "Make it useful!",
+            footerText: "Ready to innovate",
+          },
+          floatingTop: { icon: "🤖", title: "AI & Coding", subtitle: "Explore the future" },
+          floatingBottom: { icon: "🚀", title: "Digital Creator", subtitle: "Ideas into reality" },
+        },
+        navLinks: [
+          { href: "#home", label: "Beranda", isContact: false },
+          { href: "#about", label: "Tentang", isContact: false },
+          { href: "#skills", label: "Keahlian", isContact: false },
+          { href: "#projects", label: "Proyek", isContact: false },
+          { href: "#contact", label: "Hubungi Saya ↗", isContact: true },
+        ],
+        stats: [
+          { number: "01", label: "Berbagi Ilmu" },
+          { number: "02", label: "Membangun Solusi" },
+          { number: "03", label: "Terus Berinovasi" },
+        ],
+        about: {
+          eyebrow: "TENTANG SAYA",
+          titleLine1: "Menghubungkan pendidikan",
+          titleLine2: "dengan",
+          titleGradient: "teknologi.",
+          mainIcon: "✦",
+          mainTitle: "Teknologi yang memberi manfaat.",
+          image: "",
+          paragraphs: [
+            "Saya percaya teknologi bukan hanya tentang kode dan aplikasi. Teknologi juga tentang bagaimana kita membantu orang belajar, memecahkan masalah, dan menciptakan peluang baru.",
+            "Melalui pendidikan dan pengembangan perangkat lunak, saya ingin mendorong siswa untuk berani bereksperimen, berpikir kreatif, dan menghasilkan karya yang berguna.",
+          ],
+          details: [
+            { icon: "🎓", title: "Pendidikan", value: "S2 Informatika" },
+            { icon: "👨‍🏫", title: "Peran", value: "Pendidik bidang teknologi" },
+            { icon: "💡", title: "Fokus", value: "AI, pemrograman, inovasi digital" },
+          ],
+        },
+        skillsSection: {
+          eyebrow: "KEAHLIAN",
+          titlePrefix: "Hal yang saya",
+          titleGradient: "kembangkan.",
+          description: "Bidang yang saya pelajari, ajarkan, dan kembangkan melalui proyek.",
+          items: [
+            {
+              id: "skill-1", icon: "⌨️", title: "Programming",
+              description: "Membangun logika dan aplikasi menggunakan bahasa pemrograman.",
+              tags: ["Python", "JavaScript"], image: "",
+            },
+            {
+              id: "skill-2", icon: "🌐", title: "Web Development",
+              description: "Membuat website yang responsif, mudah digunakan, dan menarik.",
+              tags: ["HTML", "CSS", "Web"], image: "",
+            },
+            {
+              id: "skill-3", icon: "🤖", title: "Artificial Intelligence",
+              description: "Mengeksplorasi pemanfaatan AI untuk pembelajaran dan produktivitas.",
+              tags: ["AI", "Prompt"], image: "",
+            },
+            {
+              id: "skill-4", icon: "📚", title: "Technology Education",
+              description: "Menyusun materi, latihan, dan proyek teknologi untuk siswa.",
+              tags: ["Teaching", "Learning"], image: "",
+            },
+          ],
+        },
+        projectsSection: {
+          eyebrow: "PROYEK PILIHAN",
+          titlePrefix: "Dari ide menjadi",
+          titleGradient: "karya.",
+          description: "Tambahkan contoh gambar proyek langsung melalui Panel Admin di footer.",
+          items: [
+            {
+              id: "proj-1", previewClass: "preview-blue", symbol: "⌘", caption: "WEB APPLICATION",
+              type: "Aplikasi Web", title: "Python Code Editor",
+              description: "Konsep editor berbasis web untuk menulis dan menjalankan kode Python.",
+              tags: ["Python", "Web"], image: "", link: "",
+            },
+            {
+              id: "proj-2", previewClass: "preview-green", symbol: "✳", caption: "AI & EDUCATION",
+              type: "Pendidikan Digital", title: "AI Learning Assistant",
+              description: "Konsep pemanfaatan AI untuk membantu proses belajar dan latihan coding.",
+              tags: ["AI", "Education"], image: "", link: "",
+            },
+            {
+              id: "proj-3", previewClass: "preview-purple", symbol: "▤", caption: "DIGITAL BUSINESS",
+              type: "Aplikasi Produktivitas", title: "BAIRA Warung",
+              description: "Konsep aplikasi pencatatan transaksi, stok barang, utang, dan laporan warung.",
+              tags: ["Business", "Application"], image: "", link: "",
+            },
+          ],
+        },
+        customSections: [],
+        contact: {
+          eyebrow: "MARI TERHUBUNG",
+          titleLine1: "Punya ide menarik?",
+          titleGradient: "Mari kita wujudkan.",
+          description: "Terbuka untuk kolaborasi pendidikan, pengembangan aplikasi, pemrograman, dan inovasi teknologi.",
+          email: "emailanda@example.com",
+          buttonText: "Kirim Email",
+          note: "Ganti email contoh dengan alamat email Bapak yang aktif melalui Panel Admin.",
+        },
+      };
+
+      const portfolioModel = {
+        load() {
+          try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (!saved) return JSON.parse(JSON.stringify(defaultPortfolioData));
+            const parsed = JSON.parse(saved);
+            return {
+              ...JSON.parse(JSON.stringify(defaultPortfolioData)),
+              ...parsed,
+              profile: { ...defaultPortfolioData.profile, ...(parsed.profile || {}) },
+              about: { ...defaultPortfolioData.about, ...(parsed.about || {}) },
+              skillsSection: { ...defaultPortfolioData.skillsSection, ...(parsed.skillsSection || {}) },
+              projectsSection: { ...defaultPortfolioData.projectsSection, ...(parsed.projectsSection || {}) },
+              contact: { ...defaultPortfolioData.contact, ...(parsed.contact || {}) },
+              customSections: Array.isArray(parsed.customSections) ? parsed.customSections : [],
+              admin: { ...defaultPortfolioData.admin, ...(parsed.admin || {}) },
+            };
+          } catch (err) {
+            return JSON.parse(JSON.stringify(defaultPortfolioData));
+          }
+        },
+        save(data) {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+          } catch (err) {
+            console.warn("Penyimpanan localStorage penuh:", err);
+          }
+        },
+        reset() {
+          localStorage.removeItem(STORAGE_KEY);
+          return JSON.parse(JSON.stringify(defaultPortfolioData));
+        },
+        exportAsModuleCode(data) {
+          return `export const defaultPortfolioData = ${JSON.stringify(data, null, 2)};\n`;
+        },
+      };
+
+      // 2. VIEW: Portofolio Utama
+      const portfolioView = {
+        render(container, data, currentYear) {
+          const { profile, navLinks, stats, about, skillsSection, projectsSection, customSections, contact } = data;
+          const allNavLinks = [
+            ...navLinks.filter((l) => !l.isContact),
+            ...(customSections || []).map((sec) => ({
+              href: `#${sec.id}`,
+              label: sec.menuLabel || sec.title,
+              isContact: false,
+            })),
+            ...navLinks.filter((l) => l.isContact),
+          ];
+
+          container.innerHTML = `
+            <div class="background-glow glow-one"></div>
+            <div class="background-glow glow-two"></div>
+
+            <header class="navbar">
+              <a href="#home" class="logo">${escapeHtml(profile.logo)}<span>.</span></a>
+              <button class="menu-toggle" id="menuToggle" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
+              <nav class="nav-links" id="navLinks">
+                ${allNavLinks
+                  .map(
+                    (link) =>
+                      `<a href="${escapeAttr(link.href)}" class="${link.isContact ? "nav-contact" : ""}">${escapeHtml(link.label)}</a>`
+                  )
+                  .join("")}
+              </nav>
+            </header>
+
+            <main>
+              <section class="hero section" id="home">
+                <div class="hero-content reveal">
+                  <div class="status"><span class="status-dot"></span>${escapeHtml(profile.badge)}</div>
+                  <p class="eyebrow">${escapeHtml(profile.eyebrow)}</p>
+                  <h1>${escapeHtml(profile.name)}<span class="accent">.</span></h1>
+                  <h2>${escapeHtml(profile.taglinePrefix)} <span class="gradient-text">${escapeHtml(profile.taglineGradient)}</span></h2>
+                  <p class="hero-description">${escapeHtml(profile.description)}</p>
+                  <div class="hero-buttons">
+                    <a href="#projects" class="button button-primary">Lihat Proyek <span>↗</span></a>
+                    <a href="#about" class="button button-outline">Kenali Saya</a>
+                  </div>
+                  <div class="social-proof">
+                    <div class="mini-avatars">${(profile.proofIcons || []).map((i) => `<span>${i}</span>`).join("")}</div>
+                    <p>${escapeHtml(profile.proofText)}</p>
+                  </div>
+                </div>
+
+                <div class="hero-visual reveal">
+                  <div class="orbit orbit-one"></div>
+                  <div class="orbit orbit-two"></div>
+                  ${
+                    profile.image
+                      ? `<div class="hero-photo-wrap"><img src="${escapeAttr(profile.image)}" alt="${escapeAttr(profile.name)}" class="hero-photo" /></div>`
+                      : `<div class="profile-card">
+                          <div class="card-top">
+                            <span class="window-dot red"></span>
+                            <span class="window-dot yellow"></span>
+                            <span class="window-dot green"></span>
+                            <span class="card-label">${escapeHtml(profile.codeCard.filename)}</span>
+                          </div>
+                          <div class="code-content">
+                            <p><span class="code-purple">class</span> <span class="code-green">${escapeHtml(profile.codeCard.className)}</span>:</p>
+                            <p class="indent"><span class="code-blue">role</span> = <span class="code-orange">"${escapeHtml(profile.codeCard.role)}"</span></p>
+                            <p class="indent"><span class="code-blue">interest</span> = [</p>
+                            ${(profile.codeCard.interests || [])
+                              .map((it, idx, arr) => `<p class="indent2"><span class="code-orange">"${escapeHtml(it)}"</span>${idx < arr.length - 1 ? "," : ""}</p>`)
+                              .join("")}
+                            <p class="indent">]</p>
+                            <p class="indent"><span class="code-purple">def</span> <span class="code-green">${escapeHtml(profile.codeCard.method)}</span>(self):</p>
+                            <p class="indent2"><span class="code-purple">return</span> <span class="code-orange">"${escapeHtml(profile.codeCard.returnText)}"</span></p>
+                          </div>
+                          <div class="code-footer"><span class="status-dot"></span>${escapeHtml(profile.codeCard.footerText)}</div>
+                        </div>`
+                  }
+                  <div class="floating-card floating-top">
+                    <span class="float-icon">${profile.floatingTop.icon}</span>
+                    <div><strong>${escapeHtml(profile.floatingTop.title)}</strong><small>${escapeHtml(profile.floatingTop.subtitle)}</small></div>
+                  </div>
+                  <div class="floating-card floating-bottom">
+                    <span class="float-icon">${profile.floatingBottom.icon}</span>
+                    <div><strong>${escapeHtml(profile.floatingBottom.title)}</strong><small>${escapeHtml(profile.floatingBottom.subtitle)}</small></div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="stats section reveal">
+                ${(stats || []).map((s) => `<div class="stat-item"><strong>${escapeHtml(s.number)}</strong><span>${escapeHtml(s.label)}</span></div>`).join("")}
+              </section>
+
+              <section class="section about-section" id="about">
+                <div class="section-heading reveal">
+                  <p class="eyebrow">${escapeHtml(about.eyebrow)}</p>
+                  <h2>${escapeHtml(about.titleLine1)}<br />${escapeHtml(about.titleLine2)} <span class="gradient-text">${escapeHtml(about.titleGradient)}</span></h2>
+                </div>
+                <div class="about-grid">
+                  <div class="about-main reveal">
+                    ${
+                      about.image
+                        ? `<div class="about-media"><img src="${escapeAttr(about.image)}" alt="Tentang ${escapeAttr(profile.name)}" loading="lazy" /></div>`
+                        : `<div class="about-icon">${escapeHtml(about.mainIcon)}</div>`
+                    }
+                    <h3>${escapeHtml(about.mainTitle)}</h3>
+                    ${(about.paragraphs || []).map((t) => `<p>${escapeHtml(t)}</p>`).join("")}
+                  </div>
+                  <div class="about-details reveal">
+                    ${(about.details || [])
+                      .map((d) => `<div class="detail-card"><span class="detail-icon">${d.icon}</span><div><h3>${escapeHtml(d.title)}</h3><p>${escapeHtml(d.value)}</p></div></div>`)
+                      .join("")}
+                  </div>
+                </div>
+              </section>
+
+              <section class="section skills-section" id="skills">
+                <div class="section-heading reveal">
+                  <p class="eyebrow">${escapeHtml(skillsSection.eyebrow)}</p>
+                  <h2>${escapeHtml(skillsSection.titlePrefix)} <span class="gradient-text">${escapeHtml(skillsSection.titleGradient)}</span></h2>
+                  <p class="section-description">${escapeHtml(skillsSection.description)}</p>
+                </div>
+                <div class="skills-grid">
+                  ${(skillsSection.items || [])
+                    .map(
+                      (sk) => `
+                    <article class="skill-card reveal">
+                      ${
+                        sk.image
+                          ? `<img src="${escapeAttr(sk.image)}" alt="${escapeAttr(sk.title)}" class="skill-img" loading="lazy" />`
+                          : `<div class="skill-icon">${sk.icon}</div>`
+                      }
+                      <h3>${escapeHtml(sk.title)}</h3>
+                      <p>${escapeHtml(sk.description)}</p>
+                      <div class="tags">${(sk.tags || []).map((t) => `<span>${escapeHtml(t)}</span>`).join("")}</div>
+                    </article>`
+                    )
+                    .join("")}
+                </div>
+              </section>
+
+              <section class="section projects-section" id="projects">
+                <div class="section-heading reveal">
+                  <p class="eyebrow">${escapeHtml(projectsSection.eyebrow)}</p>
+                  <h2>${escapeHtml(projectsSection.titlePrefix)} <span class="gradient-text">${escapeHtml(projectsSection.titleGradient)}</span></h2>
+                  <p class="section-description">${escapeHtml(projectsSection.description)}</p>
+                </div>
+                <div class="projects-grid">
+                  ${(projectsSection.items || [])
+                    .map(
+                      (p) => `
+                    <article class="project-card reveal">
+                      ${
+                        p.image
+                          ? `<div class="project-preview has-image"><img src="${escapeAttr(p.image)}" alt="${escapeAttr(p.title)}" class="project-img" loading="lazy" /><span class="preview-caption image-caption-badge">${escapeHtml(p.caption || p.type)}</span></div>`
+                          : `<div class="project-preview ${escapeAttr(p.previewClass)}"><span class="preview-symbol">${escapeHtml(p.symbol)}</span><span class="preview-caption">${escapeHtml(p.caption)}</span></div>`
+                      }
+                      <div class="project-info">
+                        <div class="project-type">${escapeHtml(p.type)}</div>
+                        <h3>${escapeHtml(p.title)}</h3>
+                        <p>${escapeHtml(p.description)}</p>
+                        <div class="tags">${(p.tags || []).map((t) => `<span>${escapeHtml(t)}</span>`).join("")}</div>
+                        ${p.link ? `<a href="${escapeAttr(p.link)}" target="_blank" rel="noopener noreferrer" class="project-link">Lihat Detail ↗</a>` : ""}
+                      </div>
+                    </article>`
+                    )
+                    .join("")}
+                </div>
+              </section>
+
+              ${(customSections || [])
+                .map(
+                  (sec) => `
+                <section class="section" id="${escapeAttr(sec.id)}">
+                  <div class="section-heading reveal">
+                    <p class="eyebrow">${escapeHtml(sec.eyebrow || sec.menuLabel)}</p>
+                    <h2>${escapeHtml(sec.title)}</h2>
+                  </div>
+                  <div class="custom-section-card ${sec.image ? "has-media" : ""} reveal">
+                    ${sec.image ? `<div class="custom-section-media"><img src="${escapeAttr(sec.image)}" alt="${escapeAttr(sec.title)}" loading="lazy" /></div>` : ""}
+                    <div class="custom-section-content">
+                      <p>${escapeHtml(sec.content)}</p>
+                      ${sec.buttonLink ? `<a href="${escapeAttr(sec.buttonLink)}" target="_blank" rel="noopener noreferrer" class="button button-primary" style="margin-top:20px;">${escapeHtml(sec.buttonText || "Selengkapnya")} <span>↗</span></a>` : ""}
+                    </div>
+                  </div>
+                </section>`
+                )
+                .join("")}
+
+              <section class="contact-section section" id="contact">
+                <div class="contact-box reveal">
+                  <p class="eyebrow">${escapeHtml(contact.eyebrow)}</p>
+                  <h2>${escapeHtml(contact.titleLine1)}<br /><span class="gradient-text">${escapeHtml(contact.titleGradient)}</span></h2>
+                  <p>${escapeHtml(contact.description)}</p>
+                  <a class="button button-primary" href="mailto:${escapeAttr(contact.email)}">${escapeHtml(contact.buttonText)} <span>↗</span></a>
+                  <p class="contact-note">${escapeHtml(contact.note)}</p>
+                </div>
+              </section>
+            </main>
+
+            <footer class="footer">
+              <a href="#home" class="logo">${escapeHtml(profile.logo)}<span>.</span></a>
+              <p>© <span id="year">${currentYear}</span> ${escapeHtml(profile.name)}. Dibuat dengan semangat inovasi.</p>
+              <div class="footer-actions">
+                <button type="button" id="openAdminBtn" class="admin-trigger">⚙ Kelola Konten (Admin)</button>
+                <a href="#home" class="back-top">Kembali ke atas ↑</a>
+              </div>
+            </footer>
+          `;
+        },
+        bindEvents(onOpenAdmin) {
+          const menuToggle = document.getElementById("menuToggle");
+          const navLinks = document.getElementById("navLinks");
+          document.getElementById("openAdminBtn")?.addEventListener("click", onOpenAdmin);
+          if (!menuToggle || !navLinks) return;
+          menuToggle.addEventListener("click", () => {
+            const isOpen = navLinks.classList.toggle("open");
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
+            menuToggle.textContent = isOpen ? "✕" : "☰";
+          });
+          navLinks.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => {
+              navLinks.classList.remove("open");
+              menuToggle.setAttribute("aria-expanded", "false");
+              menuToggle.textContent = "☰";
+            });
+          });
+        },
+        initScrollReveal() {
+          const items = document.querySelectorAll(".reveal");
+          if ("IntersectionObserver" in window) {
+            const obs = new IntersectionObserver(
+              (entries, cur) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    cur.unobserve(entry.target);
+                  }
+                });
+              },
+              { threshold: 0.1 }
+            );
+            items.forEach((el) => obs.observe(el));
+          } else {
+            items.forEach((el) => el.classList.add("visible"));
+          }
+        },
+      };
+
+      // 3. VIEW: Panel Admin CMS
+      const adminView = {
+        renderLogin(container, errorMsg = "") {
+          container.innerHTML = `
+            <div class="admin-overlay" id="adminOverlay">
+              <div class="admin-modal admin-login-modal">
+                <div class="admin-modal-header">
+                  <h3>🔒 Login Panel Admin</h3>
+                  <button type="button" id="closeAdminBtn" class="admin-close">✕</button>
+                </div>
+                <p class="admin-hint">Masukkan PIN Admin untuk menambah gambar, mengubah konten, dan menambah menu baru tanpa menulis kode. (PIN default: <strong>1234</strong>)</p>
+                <form id="adminLoginForm" class="admin-form">
+                  <label>PIN Admin <input type="password" id="adminPinInput" placeholder="Masukkan PIN..." required autofocus /></label>
+                  ${errorMsg ? `<p class="admin-error">${escapeHtml(errorMsg)}</p>` : ""}
+                  <button type="submit" class="button button-primary admin-full-btn">Masuk ke CMS</button>
+                </form>
+              </div>
+            </div>
+          `;
+        },
+        renderDashboard(container, data, activeTab = "profile") {
+          const tabs = [
+            { id: "profile", label: "Profil & Hero" },
+            { id: "about", label: "Tentang" },
+            { id: "skills", label: `Keahlian (${data.skillsSection.items.length})` },
+            { id: "projects", label: `Proyek (${data.projectsSection.items.length})` },
+            { id: "menus", label: `Menu Baru (${(data.customSections || []).length})` },
+            { id: "contact", label: "Kontak & Export" },
+          ];
+          container.innerHTML = `
+            <div class="admin-overlay" id="adminOverlay">
+              <div class="admin-modal">
+                <div class="admin-modal-header">
+                  <div><h3>⚙ CMS Panel Admin</h3><small>Ubah konten, tambah gambar & menu tanpa koding</small></div>
+                  <div class="admin-header-actions">
+                    <button type="button" id="adminLogoutBtn" class="admin-btn-secondary">Logout</button>
+                    <button type="button" id="closeAdminBtn" class="admin-close">✕</button>
+                  </div>
+                </div>
+                <div class="admin-tabs">
+                  ${tabs.map((t) => `<button type="button" class="admin-tab ${activeTab === t.id ? "active" : ""}" data-tab="${t.id}">${t.label}</button>`).join("")}
+                </div>
+                <div class="admin-body">${this.getTabContent(data, activeTab)}</div>
+              </div>
+            </div>
+          `;
+        },
+        getTabContent(data, tab) {
+          if (tab === "profile") {
+            return `
+              <form id="profileForm" class="admin-form">
+                <div class="admin-grid-2">
+                  <label>Nama Lengkap <input name="name" value="${escapeAttr(data.profile.name)}" required /></label>
+                  <label>Logo <input name="logo" value="${escapeAttr(data.profile.logo)}" required /></label>
+                </div>
+                <label>Badge Status <input name="badge" value="${escapeAttr(data.profile.badge)}" /></label>
+                <div class="admin-grid-2">
+                  <label>Tagline Awal <input name="taglinePrefix" value="${escapeAttr(data.profile.taglinePrefix)}" /></label>
+                  <label>Tagline Gradasi <input name="taglineGradient" value="${escapeAttr(data.profile.taglineGradient)}" /></label>
+                </div>
+                <label>Deskripsi Hero <textarea name="description" rows="3">${escapeHtml(data.profile.description)}</textarea></label>
+                <hr class="admin-divider" />
+                <h4>Foto Beranda (Menggantikan Kartu Kode Python)</h4>
+                <div class="admin-grid-2">
+                  <label>Upload Foto Profil <input type="file" id="heroImageFile" accept="image/*" /></label>
+                  <label>Atau URL Foto <input type="url" id="heroImageUrl" name="heroImageUrl" value="${escapeAttr(data.profile.image && !data.profile.image.startsWith("data:") ? data.profile.image : "")}" placeholder="https://.../foto.jpg" /></label>
+                </div>
+                <div id="heroImagePreviewBox" class="admin-image-preview" style="display:${data.profile.image ? "flex" : "none"};">
+                  <img id="heroImagePreview" src="${escapeAttr(data.profile.image || "")}" alt="Preview Foto" />
+                  <button type="button" id="clearHeroImageBtn" class="admin-btn-danger">Hapus Foto</button>
+                </div>
+                <hr class="admin-divider" />
+                <h4>Kartu Kode Python (Tampil jika foto kosong)</h4>
+                <div class="admin-grid-2">
+                  <label>Nama File <input name="codeFilename" value="${escapeAttr(data.profile.codeCard.filename)}" /></label>
+                  <label>Role <input name="codeRole" value="${escapeAttr(data.profile.codeCard.role)}" /></label>
+                </div>
+                <label>Minat (pisahkan koma) <input name="codeInterests" value="${escapeAttr((data.profile.codeCard.interests || []).join(", "))}" /></label>
+                <button type="submit" class="button button-primary admin-full-btn">Simpan Profil</button>
+              </form>
+            `;
+          }
+          if (tab === "about") {
+            return `
+              <form id="aboutForm" class="admin-form">
+                <label>Judul Utama Tentang <input name="mainTitle" value="${escapeAttr(data.about.mainTitle)}" /></label>
+                <div class="admin-grid-2">
+                  <label>Upload Gambar Tentang <input type="file" id="aboutImageFile" accept="image/*" /></label>
+                  <label>Atau URL Gambar <input type="url" id="aboutImageUrl" name="aboutImageUrl" value="${escapeAttr(data.about.image && !data.about.image.startsWith("data:") ? data.about.image : "")}" placeholder="https://.../tentang.jpg" /></label>
+                </div>
+                <div id="aboutImagePreviewBox" class="admin-image-preview" style="display:${data.about.image ? "flex" : "none"};">
+                  <img id="aboutImagePreview" src="${escapeAttr(data.about.image || "")}" alt="Preview Tentang" />
+                  <button type="button" id="clearAboutImageBtn" class="admin-btn-danger">Hapus Gambar</button>
+                </div>
+                <label>Paragraf 1 <textarea name="p1" rows="3">${escapeHtml(data.about.paragraphs[0] || "")}</textarea></label>
+                <label>Paragraf 2 <textarea name="p2" rows="3">${escapeHtml(data.about.paragraphs[1] || "")}</textarea></label>
+                <hr class="admin-divider" />
+                ${data.about.details
+                  .map(
+                    (d, i) => `
+                  <div class="admin-grid-3">
+                    <label>Ikon ${i + 1} <input name="d_icon_${i}" value="${escapeAttr(d.icon)}" /></label>
+                    <label>Judul ${i + 1} <input name="d_title_${i}" value="${escapeAttr(d.title)}" /></label>
+                    <label>Isi ${i + 1} <input name="d_value_${i}" value="${escapeAttr(d.value)}" /></label>
+                  </div>`
+                  )
+                  .join("")}
+                <button type="submit" class="button button-primary admin-full-btn">Simpan Tentang Saya</button>
+              </form>
+            `;
+          }
+          if (tab === "skills") {
+            return `
+              <form id="addSkillForm" class="admin-card-form">
+                <h5>+ Tambah Keahlian Baru</h5>
+                <div class="admin-grid-2">
+                  <label>Ikon Emoji <input name="icon" placeholder="💻" required /></label>
+                  <label>Judul Keahlian <input name="title" placeholder="Data Analysis" required /></label>
+                </div>
+                <div class="admin-grid-2">
+                  <label>Upload Gambar (opsional) <input type="file" id="skillImageFile" accept="image/*" /></label>
+                  <label>Atau URL Gambar (opsional) <input type="url" id="skillImageUrl" name="imageUrl" placeholder="https://..." /></label>
+                </div>
+                <div id="skillImagePreviewBox" class="admin-image-preview" style="display:none;">
+                  <img id="skillImagePreview" alt="Preview Keahlian" />
+                  <button type="button" id="clearSkillImageBtn" class="admin-btn-danger">Hapus Gambar</button>
+                </div>
+                <label>Deskripsi <input name="description" required /></label>
+                <label>Tag (pisahkan koma) <input name="tags" placeholder="Python, Web" required /></label>
+                <button type="submit" class="button button-primary admin-full-btn">+ Tambah Keahlian</button>
+              </form>
+              <div class="admin-list">
+                ${data.skillsSection.items
+                  .map(
+                    (s, idx) => `
+                  <div class="admin-list-item">
+                    <div class="admin-item-with-thumb">
+                      ${s.image ? `<img src="${escapeAttr(s.image)}" class="admin-thumb" />` : `<div class="admin-thumb-placeholder preview-green">${escapeHtml(s.icon)}</div>`}
+                      <div><strong>${escapeHtml(s.title)}</strong><small>${escapeHtml(s.description)}</small></div>
+                    </div>
+                    <button type="button" class="admin-btn-danger delete-skill-btn" data-index="${idx}">Hapus</button>
+                  </div>`
+                  )
+                  .join("")}
+              </div>
+            `;
+          }
+          if (tab === "projects") {
+            return `
+              <form id="addProjectForm" class="admin-card-form">
+                <h5>+ Tambah Proyek Baru</h5>
+                <div class="admin-grid-2">
+                  <label>Judul Proyek <input name="title" placeholder="Aplikasi E-Learning" required /></label>
+                  <label>Kategori <input name="type" placeholder="Aplikasi Web" required /></label>
+                </div>
+                <div class="admin-grid-2">
+                  <label>Upload Gambar Proyek (opsional) <input type="file" id="projectImageFile" accept="image/*" /></label>
+                  <label>Atau URL Gambar (opsional) <input type="url" id="projectImageUrl" name="imageUrl" placeholder="https://..." /></label>
+                </div>
+                <div id="projectImagePreviewBox" class="admin-image-preview" style="display:none;">
+                  <img id="projectImagePreview" alt="Preview Proyek" />
+                  <button type="button" id="clearProjectImageBtn" class="admin-btn-danger">Hapus Gambar</button>
+                </div>
+                <div class="admin-grid-3">
+                  <label>Simbol <input name="symbol" value="★" required /></label>
+                  <label>Caption <input name="caption" placeholder="WEB APP" required /></label>
+                  <label>Warna <select name="previewClass"><option value="preview-blue">Biru</option><option value="preview-green">Hijau</option><option value="preview-purple">Ungu</option></select></label>
+                </div>
+                <label>Deskripsi <textarea name="description" rows="2" required></textarea></label>
+                <div class="admin-grid-2">
+                  <label>Tag (pisahkan koma) <input name="tags" placeholder="Web, Python" required /></label>
+                  <label>Link Proyek (opsional) <input type="url" name="link" placeholder="https://..." /></label>
+                </div>
+                <button type="submit" class="button button-primary admin-full-btn">+ Tambah Proyek</button>
+              </form>
+              <div class="admin-list">
+                ${data.projectsSection.items
+                  .map(
+                    (p, idx) => `
+                  <div class="admin-list-item">
+                    <div class="admin-item-with-thumb">
+                      ${p.image ? `<img src="${escapeAttr(p.image)}" class="admin-thumb" />` : `<div class="admin-thumb-placeholder ${escapeAttr(p.previewClass)}">${escapeHtml(p.symbol)}</div>`}
+                      <div><strong>${escapeHtml(p.title)}</strong><small>${escapeHtml(p.description)}</small></div>
+                    </div>
+                    <button type="button" class="admin-btn-danger delete-project-btn" data-index="${idx}">Hapus</button>
+                  </div>`
+                  )
+                  .join("")}
+              </div>
+            `;
+          }
+          if (tab === "menus") {
+            const list = data.customSections || [];
+            return `
+              <form id="addMenuForm" class="admin-card-form">
+                <h5>+ Tambah Menu Navigasi & Bagian Baru</h5>
+                <div class="admin-grid-2">
+                  <label>Nama di Navbar <input name="menuLabel" placeholder="Sertifikat" required /></label>
+                  <label>Judul Bagian <input name="title" placeholder="Sertifikat & Penghargaan" required /></label>
+                </div>
+                <label>Eyebrow (Teks Kecil Atas) <input name="eyebrow" placeholder="PENCAPAIAN" /></label>
+                <div class="admin-grid-2">
+                  <label>Upload Gambar (opsional) <input type="file" id="menuImageFile" accept="image/*" /></label>
+                  <label>Atau URL Gambar (opsional) <input type="url" id="menuImageUrl" name="imageUrl" placeholder="https://..." /></label>
+                </div>
+                <div id="menuImagePreviewBox" class="admin-image-preview" style="display:none;">
+                  <img id="menuImagePreview" alt="Preview Menu" />
+                  <button type="button" id="clearMenuImageBtn" class="admin-btn-danger">Hapus Gambar</button>
+                </div>
+                <label>Isi Konten <textarea name="content" rows="3" required></textarea></label>
+                <div class="admin-grid-2">
+                  <label>Teks Tombol (opsional) <input name="buttonText" placeholder="Lihat Dokumen" /></label>
+                  <label>Link Tombol (opsional) <input type="url" name="buttonLink" placeholder="https://..." /></label>
+                </div>
+                <button type="submit" class="button button-primary admin-full-btn">+ Tambah Menu & Bagian</button>
+              </form>
+              <div class="admin-list">
+                ${
+                  list.length === 0
+                    ? `<p class="admin-hint">Belum ada menu tambahan.</p>`
+                    : list
+                        .map(
+                          (m, idx) => `
+                        <div class="admin-list-item">
+                          <div class="admin-item-with-thumb">
+                            ${m.image ? `<img src="${escapeAttr(m.image)}" class="admin-thumb" />` : `<div class="admin-thumb-placeholder preview-blue">☰</div>`}
+                            <div><strong>${escapeHtml(m.menuLabel)}</strong><small>${escapeHtml(m.title)}</small></div>
+                          </div>
+                          <button type="button" class="admin-btn-danger delete-menu-btn" data-index="${idx}">Hapus</button>
+                        </div>`
+                        )
+                        .join("")
+                }
+              </div>
+            `;
+          }
+          if (tab === "contact") {
+            return `
+              <form id="contactForm" class="admin-form">
+                <label>Email Aktif <input type="email" name="email" value="${escapeAttr(data.contact.email)}" required /></label>
+                <label>Deskripsi Kontak <textarea name="description" rows="2">${escapeHtml(data.contact.description)}</textarea></label>
+                <label>Catatan Bawah <input name="note" value="${escapeAttr(data.contact.note)}" /></label>
+                <label>PIN Admin Baru <input type="text" name="pin" value="${escapeAttr(data.admin.pin)}" required /></label>
+                <button type="submit" class="button button-primary">Simpan Kontak & PIN</button>
+              </form>
+              <hr class="admin-divider" />
+              <div class="admin-export-actions">
+                <button type="button" id="downloadModelBtn" class="button button-primary">⬇ Download portfolioModel.js</button>
+                <button type="button" id="resetDataBtn" class="admin-btn-danger">↺ Reset ke Default</button>
+              </div>
+            `;
+          }
+          return "";
+        },
+        clear(container) {
+          container.innerHTML = "";
+        },
+      };
+
+      // 4. CONTROLLER
+      class PortfolioController {
+        constructor(model, view, rootEl, adminEl) {
+          this.model = model;
+          this.view = view;
+          this.rootEl = rootEl;
+          this.adminEl = adminEl;
+          this.data = this.model.load();
+          this.isAdminLoggedIn = false;
+          this.activeTab = "profile";
+          this.resetTempImages();
+        }
+        resetTempImages() {
+          this.uploadedHeroImage = null;
+          this.uploadedAboutImage = null;
+          this.uploadedSkillImage = "";
+          this.uploadedProjectImage = "";
+          this.uploadedMenuImage = "";
+        }
+        init() {
+          this.renderSite();
+          if (window.location.hash === "#admin") this.openAdmin();
+        }
+        renderSite() {
+          this.view.render(this.rootEl, this.data, new Date().getFullYear());
+          this.view.bindEvents(() => this.openAdmin());
+          this.view.initScrollReveal();
+        }
+        openAdmin() {
+          if (this.isAdminLoggedIn) {
+            this.showDashboard(this.activeTab);
+          } else {
+            adminView.renderLogin(this.adminEl);
+            this.bindLoginEvents();
+          }
+        }
+        closeAdmin() {
+          adminView.clear(this.adminEl);
+        }
+        bindLoginEvents() {
+          document.getElementById("closeAdminBtn")?.addEventListener("click", () => this.closeAdmin());
+          document.getElementById("adminLoginForm")?.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const pin = document.getElementById("adminPinInput").value.trim();
+            if (pin === this.data.admin.pin) {
+              this.isAdminLoggedIn = true;
+              this.showDashboard("profile");
+            } else {
+              adminView.renderLogin(this.adminEl, "PIN salah. Default: 1234");
+              this.bindLoginEvents();
+            }
+          });
+        }
+        showDashboard(tab) {
+          this.activeTab = tab;
+          this.resetTempImages();
+          adminView.renderDashboard(this.adminEl, this.data, tab);
+          this.bindDashboardEvents();
+        }
+        persistAndRefresh(tab, msg) {
+          this.model.save(this.data);
+          this.renderSite();
+          this.showDashboard(tab);
+          const toast = document.createElement("div");
+          toast.className = "admin-toast";
+          toast.textContent = msg;
+          document.body.appendChild(toast);
+          setTimeout(() => toast.remove(), 2500);
+        }
+        bindImagePicker(fileId, urlId, boxId, imgId, clearId, onChange) {
+          const fileEl = document.getElementById(fileId);
+          const urlEl = document.getElementById(urlId);
+          const boxEl = document.getElementById(boxId);
+          const imgEl = document.getElementById(imgId);
+          const clearEl = document.getElementById(clearId);
+          const show = (src) => {
+            if (!boxEl || !imgEl) return;
+            if (src) {
+              imgEl.src = src;
+              boxEl.style.display = "flex";
+            } else {
+              imgEl.removeAttribute("src");
+              boxEl.style.display = "none";
+            }
+          };
+          fileEl?.addEventListener("change", (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+              if (urlEl) urlEl.value = "";
+              onChange(ev.target.result);
+              show(ev.target.result);
+            };
+            reader.readAsDataURL(file);
+          });
+          urlEl?.addEventListener("input", (e) => {
+            const val = e.target.value.trim();
+            if (val) {
+              if (fileEl) fileEl.value = "";
+              onChange(val);
+              show(val);
+            }
+          });
+          clearEl?.addEventListener("click", () => {
+            if (fileEl) fileEl.value = "";
+            if (urlEl) urlEl.value = "";
+            onChange("");
+            show("");
+          });
+        }
+        bindDashboardEvents() {
+          document.getElementById("closeAdminBtn")?.addEventListener("click", () => this.closeAdmin());
+          document.getElementById("adminLogoutBtn")?.addEventListener("click", () => {
+            this.isAdminLoggedIn = false;
+            this.closeAdmin();
+          });
+          this.adminEl.querySelectorAll(".admin-tab").forEach((btn) => {
+            btn.addEventListener("click", () => this.showDashboard(btn.dataset.tab));
+          });
+
+          this.bindImagePicker("heroImageFile", "heroImageUrl", "heroImagePreviewBox", "heroImagePreview", "clearHeroImageBtn", (v) => (this.uploadedHeroImage = v));
+          this.bindImagePicker("aboutImageFile", "aboutImageUrl", "aboutImagePreviewBox", "aboutImagePreview", "clearAboutImageBtn", (v) => (this.uploadedAboutImage = v));
+          this.bindImagePicker("skillImageFile", "skillImageUrl", "skillImagePreviewBox", "skillImagePreview", "clearSkillImageBtn", (v) => (this.uploadedSkillImage = v));
+          this.bindImagePicker("projectImageFile", "projectImageUrl", "projectImagePreviewBox", "projectImagePreview", "clearProjectImageBtn", (v) => (this.uploadedProjectImage = v));
+          this.bindImagePicker("menuImageFile", "menuImageUrl", "menuImagePreviewBox", "menuImagePreview", "clearMenuImageBtn", (v) => (this.uploadedMenuImage = v));
+
+          document.getElementById("profileForm")?.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            this.data.profile.name = fd.get("name").trim();
+            this.data.profile.logo = fd.get("logo").trim();
+            this.data.profile.badge = fd.get("badge").trim();
+            this.data.profile.taglinePrefix = fd.get("taglinePrefix").trim();
+            this.data.profile.taglineGradient = fd.get("taglineGradient").trim();
+            this.data.profile.description = fd.get("description").trim();
+            if (this.uploadedHeroImage !== null) {
+              this.data.profile.image = this.uploadedHeroImage;
+            }
+            this.data.profile.codeCard.filename = fd.get("codeFilename").trim();
+            this.data.profile.codeCard.role = fd.get("codeRole").trim();
+            this.data.profile.codeCard.interests = fd.get("codeInterests").split(",").map((s) => s.trim()).filter(Boolean);
+            this.persistAndRefresh("profile", "Profil berhasil diperbarui!");
+          });
+
+          document.getElementById("aboutForm")?.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            this.data.about.mainTitle = fd.get("mainTitle").trim();
+            if (this.uploadedAboutImage !== null) {
+              this.data.about.image = this.uploadedAboutImage;
+            }
+            this.data.about.paragraphs = [fd.get("p1").trim(), fd.get("p2").trim()].filter(Boolean);
+            this.data.about.details = this.data.about.details.map((d, i) => ({
+              icon: fd.get(`d_icon_${i}`).trim(),
+              title: fd.get(`d_title_${i}`).trim(),
+              value: fd.get(`d_value_${i}`).trim(),
+            }));
+            this.persistAndRefresh("about", "Bagian Tentang diperbarui!");
+          });
+
+          document.getElementById("addSkillForm")?.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            this.data.skillsSection.items.push({
+              id: "skill-" + Date.now(),
+              icon: fd.get("icon").trim(),
+              title: fd.get("title").trim(),
+              description: fd.get("description").trim(),
+              tags: fd.get("tags").split(",").map((s) => s.trim()).filter(Boolean),
+              image: this.uploadedSkillImage || (fd.get("imageUrl") || "").trim(),
+            });
+            this.persistAndRefresh("skills", "Keahlian ditambahkan!");
+          });
+
+          this.adminEl.querySelectorAll(".delete-skill-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              this.data.skillsSection.items.splice(Number(btn.dataset.index), 1);
+              this.persistAndRefresh("skills", "Keahlian dihapus.");
+            });
+          });
+
+          document.getElementById("addProjectForm")?.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            this.data.projectsSection.items.push({
+              id: "proj-" + Date.now(),
+              title: fd.get("title").trim(),
+              type: fd.get("type").trim(),
+              symbol: fd.get("symbol").trim(),
+              caption: fd.get("caption").trim().toUpperCase(),
+              previewClass: fd.get("previewClass"),
+              description: fd.get("description").trim(),
+              tags: fd.get("tags").split(",").map((s) => s.trim()).filter(Boolean),
+              image: this.uploadedProjectImage || (fd.get("imageUrl") || "").trim(),
+              link: (fd.get("link") || "").trim(),
+            });
+            this.persistAndRefresh("projects", "Proyek ditambahkan!");
+          });
+
+          this.adminEl.querySelectorAll(".delete-project-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              this.data.projectsSection.items.splice(Number(btn.dataset.index), 1);
+              this.persistAndRefresh("projects", "Proyek dihapus.");
+            });
+          });
+
+          document.getElementById("addMenuForm")?.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const menuLabel = fd.get("menuLabel").trim();
+            const slug = menuLabel.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "menu";
+            this.data.customSections.push({
+              id: slug + "-" + Date.now().toString().slice(-3),
+              menuLabel,
+              eyebrow: (fd.get("eyebrow") || menuLabel).trim(),
+              title: fd.get("title").trim(),
+              content: fd.get("content").trim(),
+              image: this.uploadedMenuImage || (fd.get("imageUrl") || "").trim(),
+              buttonText: (fd.get("buttonText") || "").trim(),
+              buttonLink: (fd.get("buttonLink") || "").trim(),
+            });
+            this.persistAndRefresh("menus", "Menu baru ditambahkan!");
+          });
+
+          this.adminEl.querySelectorAll(".delete-menu-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              this.data.customSections.splice(Number(btn.dataset.index), 1);
+              this.persistAndRefresh("menus", "Menu dihapus.");
+            });
+          });
+
+          document.getElementById("contactForm")?.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            this.data.contact.email = fd.get("email").trim();
+            this.data.contact.description = fd.get("description").trim();
+            this.data.contact.note = fd.get("note").trim();
+            this.data.admin.pin = fd.get("pin").trim() || "1234";
+            this.persistAndRefresh("contact", "Kontak & PIN disimpan!");
+          });
+
+          document.getElementById("downloadModelBtn")?.addEventListener("click", () => {
+            const blob = new Blob([this.model.exportAsModuleCode(this.data)], { type: "text/javascript" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "portfolioModel.js";
+            a.click();
+            URL.revokeObjectURL(url);
+          });
+
+          document.getElementById("resetDataBtn")?.addEventListener("click", () => {
+            this.data = this.model.reset();
+            this.renderSite();
+            this.showDashboard("contact");
+          });
+        }
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        const appEl = document.getElementById("app");
+        const adminEl = document.getElementById("admin-root");
+        if (appEl && adminEl) {
+          new PortfolioController(portfolioModel, portfolioView, appEl, adminEl).init();
+        }
+      });
+    </script>
+  </body>
+</html>
