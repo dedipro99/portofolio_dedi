@@ -898,7 +898,7 @@
                   <h3>🔒 Login Panel Admin</h3>
                   <button type="button" id="closeAdminBtn" class="admin-close">✕</button>
                 </div>
-                <p class="admin-hint">Masukkan PIN Admin untuk menambah gambar, mengubah konten, dan menambah menu baru tanpa menulis kode. (PIN default: <strong>1234</strong>)</p>
+                <p class="admin-hint">Masukkan PIN Admin untuk menambah gambar, mengubah konten, dan menambah menu baru tanpa menulis kode. "PIN salah."</p>
                 <form id="adminLoginForm" class="admin-form">
                   <label>PIN Admin <input type="password" id="adminPinInput" placeholder="Masukkan PIN..." required autofocus /></label>
                   ${errorMsg ? `<p class="admin-error">${escapeHtml(errorMsg)}</p>` : ""}
