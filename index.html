@@ -1167,9 +1167,16 @@
           this.uploadedMenuImage = "";
         }
         init() {
-          this.renderSite();
-          if (window.location.hash === "#admin") this.openAdmin();
-        }
+  this.renderSite();
+  this.checkAdminHash();
+  window.addEventListener("hashchange", () => this.checkAdminHash());
+}
+checkAdminHash() {
+  if (window.location.hash === "#admin") {
+    this.openAdmin();
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+  }
+}
         renderSite() {
           this.view.render(this.rootEl, this.data, new Date().getFullYear());
           this.view.bindEvents(() => this.openAdmin());
